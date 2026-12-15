@@ -48,11 +48,6 @@
       margin-left: 6px;
       cursor: pointer;
     }
-    .top-actions button.start-highlight {
-      background: linear-gradient(90deg, #16a34a, #15803d);
-      font-weight: bold;
-      box-shadow: 0 0 10px rgba(22, 163, 74, 0.5);
-    }
 
     /* 主牌桌区域 */
     .table-wrap {
@@ -65,10 +60,10 @@
     }
     .poker-table {
       position: relative;
-      width: 90vw;
-      max-width: 420px;
-      height: 68dvh;
-      max-height: 600px;
+      width: 92vw;
+      max-width: 440px;
+      height: 70dvh;
+      max-height: 620px;
       background: radial-gradient(ellipse at center, #1e6f43 0%, #11472a 75%, #0a2e1b 100%);
       border: 10px solid #4a2c18;
       border-radius: 180px;
@@ -91,8 +86,8 @@
       pointer-events: none;
       white-space: nowrap;
     }
-    .brand-top { top: 15%; font-size: 22px; }
-    .brand-bottom { bottom: 15%; font-size: 20px; }
+    .brand-top { top: 16%; font-size: 22px; }
+    .brand-bottom { bottom: 16%; font-size: 20px; }
 
     /* 底池与边池 */
     .pot-area {
@@ -168,16 +163,264 @@
       z-index: 10;
       transition: all 0.25s;
     }
-    .seat-0 { bottom: -22px; left: 50%; transform: translateX(-50%); width: 130px; }
-    .seat-1 { bottom: 20%; left: -22px; }
-    .seat-2 { top: 18%; left: -22px; }
+    .seat-0 { bottom: -22px; left: 50%; transform: translateX(-50%); width: 130px; } /* 自己 */
+    .seat-1 { bottom: 20%; left: -24px; }
+    .seat-2 { top: 18%; left: -24px; }
     .seat-3 { top: -22px; left: 50%; transform: translateX(-50%); }
-    .seat-4 { top: 18%; right: -22px; }
-    .seat-5 { bottom: 20%; right: -22px; }
+    .seat-4 { top: 18%; right: -24px; }
+    .seat-5 { bottom: 20%; right: -24px; }
 
     .player-box {
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.9);
       border: 2px solid rgba(255,255,255,0.2);
       border-radius: 12px;
       padding: 4px 6px;
-      width:
+      width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    .seat.active .player-box {
+      border-color: #ffd700;
+     font-size: 14px;
+}
+.avatar-picker {
+display: flex;
+justify-content: space-between;
+gap: 6px;
+margin-top: 4px;
+}
+.av-opt {
+font-size: 22px;
+padding: 6px;
+border-radius: 8px;
+background: #0f172a;
+border: 2px solid transparent;
+cursor: pointer;
+}
+.av-opt.selected { border-color: #ffd700; background: rgba(255,215,0,0.15); }
+.primary-btn {
+width: 100%;
+padding: 11px;
+border: none;
+border-radius: 10px;
+background: linear-gradient(90deg, #f59e0b, #d97706);
+color: #fff;
+font-weight: bold;
+font-size: 15px;
+margin-top: 8px;
+cursor: pointer;
+}
+.secondary-btn {
+width: 100%;
+padding: 10px;
+border: 1px solid #64748b;
+border-radius: 10px;
+background: transparent;
+color: #e2e8f0;
+font-weight: bold;
+font-size: 14px;
+margin-top: 8px;
+cursor: pointer;
+}
+.emoji-grid {
+display: grid;
+grid-template-columns: repeat(5, 1fr);
+gap: 8px;
+margin: 10px 0;
+}
+.emoji-btn {
+font-size: 22px;
+background: #0f172a;
+border: 1px solid #334155;
+border-radius: 8px;
+padding: 6px;
+cursor: pointer;
+}
+.quick-phrases {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+margin-bottom: 10px;
+}
+.phrase-btn {
+background: #334155;
+border: none;
+color: #fff;
+padding: 5px 9px;
+border-radius: 12px;
+font-size: 12px;
+cursor: pointer;
+}
+.winner-item {
+background: rgba(255,215,0,0.12);
+border: 1px solid rgba(255,215,0,0.35);
+padding: 8px;
+border-radius: 8px;
+margin-bottom: 6px;
+font-size: 14px;
+}
+
+
+单机模式
+
+
+发牌开始
+邀请好友
+🔊
+
+石山岭
+德州大赛
+总底池: 0
+
+15s
+加注额: 40
+
+
+
+弃牌
+过牌
+加注
+All in
+💬
+
+🏆 石山岭德州大赛
+你的参赛昵称
+选择头像
+😎
+🤠
+🦊
+🐼
+🐯
+👑
+
+🏠 创建好友房间（可邀请微信好友）
+加入房间
+🤖 单机练习（5名电脑对手）
+💬 牌桌互动
+
+😂
+😎
+😭
+🔥
+💣
+🤝
+🎉
+🤔
+😱
+💸
+
+
+快点啊，花儿都谢了！
+这把我有大牌！
+敢不敢跟？All in！
+承让承让，运气好！
+
+
+
+发送
+
+
+🎉 本局结算
+
+下一局
+
+// ================= 音效引擎 (Web Audio API) =================
+let soundEnabled = true;
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function toggleSound() {
+soundEnabled = !soundEnabled;
+document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+}
+function playTone(freq, type, duration, vol = 0.15) {
+if (!soundEnabled) return;
+if (audioCtx.state === 'suspended') audioCtx.resume();
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+osc.type = type;
+osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.start();
+osc.stop(audioCtx.currentTime + duration);
+}
+const SFX = {
+card: () => playTone(600, 'triangle', 0.08, 0.12),
+chip: () => { playTone(1200, 'sine', 0.06, 0.12); setTimeout(() => playTone(1600, 'sine', 0.08, 0.1), 40); },
+check: () => playTone(220, 'square', 0.07, 0.1),
+allin: () => { playTone(330, 'sawtooth', 0.15, 0.15); setTimeout(() => playTone(550, 'sawtooth', 0.25, 0.18), 100); },
+tick: () => playTone(900, 'sine', 0.05, 0.12),
+win: () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.22, 0.16), i * 90)); }
+};
+// ================= 全局状态与联机配置 =================
+const PEER_PREFIX = 'ssl-holdem-2026-';
+const AI_PROFILES = [
+{ name: '阿强', avatar: '🧔' },
+{ name: '小美', avatar: '👩' },
+{ name: '赌神高进', avatar: '🤵' },
+{ name: '老王', avatar: '👴' },
+{ name: '发哥', avatar: '🕶️' }
+];
+const SUITS = ['♠', '♥', '♣', '♦'];
+const RANKS = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+let myProfile = { name: '石山岭雀圣', avatar: '😎' };
+let isHost = true;
+let isOnline = false;
+let roomCode = '';
+let peer = null;
+let hostConn = null;
+let clientConns = []; // { peerId, conn, seatIndex }
+let mySeatIndex = 0;
+let gameState = {
+phase: 'lobby', // lobby, preflop, flop, turn, river, showdown
+players: [],
+community: [],
+pot: 0,
+sidePots: [],
+dealerIndex: 0,
+currentTurn: -1,
+currentBet: 0,
+minRaise: 20,
+winners: []
+};
+let deck = [];
+let turnTimerInterval = null;
+let turnSecondsLeft = 15;
+// 头像选择逻辑
+document.querySelectorAll('.av-opt').forEach(el => {
+el.onclick = () => {
+document.querySelectorAll('.av-opt').forEach(x => x.classList.remove('selected'));
+el.classList.add('selected');
+myProfile.avatar = el.dataset.av;
+};
+});
+// 检查URL参数是否带房间号 (?room=XXXX)
+window.addEventListener('load', () => {
+const params = new URLSearchParams(window.location.search);
+const r = params.get('room');
+if (r) {
+document.getElementById('joinRoomInput').value = r.toUpperCase();
+document.getElementById('lobbyStatus').textContent = 检测到邀请房间号 ${r.toUpperCase()}，输入昵称后点击“加入房间”;
+}
+});
+function readProfile() {
+const val = document.getElementById('nickInput').value.trim();
+if (val) myProfile.name = val;
+}
+function copyInviteLink() {
+if (!roomCode) {
+alert('请先创建好友房间，再分享链接给微信好友！');
+return;
+}
+const url = ${window.location.origin}${window.location.pathname}?room=${roomCode};
+if (navigator.clipboard) {
+navigator.clipboard.writeText(url).then(() => alert(已复制邀请链接！\n房间号: ${roomCode}\n直接粘贴到微信群即可邀请好友加入。));
+} else {
+prompt('复制下方链接发给微信好友：', url);
+}
+}
+// ================= 房间创建与加入 (PeerJS) =================
+function initEmptySeats() {
+gameState.players = Array.from({ length: 6 }, (_, i)
